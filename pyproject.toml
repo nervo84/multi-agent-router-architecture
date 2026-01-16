@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "multi-agent-router-architectures"
+version = "0.1.0"
+description = "Esempio di architettura Multi Agentica con Layer di Routing"
+authors = ["Salvatore Postiglione <salvatore.postiglione@par-tec.it>"]
+license = "MIT"
+packages = [{ include = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+langchain = {extras = ["openai"], version = "^1.2.4"}
+langgraph = "^1.0.6"
+langchain-openai = "^1.1.7"
+python-dotenv = "^1.2.1"
+
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.3.0"
+isort = "^5.13.2"
+pytest = "^8.3.5"
+pytest-mock = "^3.14.0"
+pytest-asyncio = "^0.21.0"  # Se usi funzioni async
+pytest-cov = "^4.1.0"      # Per coverage
+pre-commit = "^4.2.0"
+flake8 = "^7.2.0"
+mypy = "^1.15.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+line-length = 200
+target-version = ["py311"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
